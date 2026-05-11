@@ -7,9 +7,14 @@ module "vpc_dev" {
     source = "./modules/vpc"
     env = local.env
     vpc_cidr = "10.0.0.0/16"
-    public_subnet_cidrs = ["10.0.1.0/24" , "10.0.2.0/24"]
-    azs = ["us-east-1a" , "us-east-1b"]
-    private_subnet_cidrs = ["10.0.10.0/24" , "10.0.11.0/24"]
+    public_subnet_cidrs = {
+        "1a" = { cidr = "10.0.1.0/24", az = "us-east-1a" }
+        "1b" = { cidr = "10.0.2.0/24", az = "us-east-1b" }
+    }
+    private_subnet_cidrs = {
+        "1a" = { cidr = "10.0.10.0/24", az = "us-east-1a" }
+        "1b" = { cidr = "10.0.11.0/24", az = "us-east-1b" }
+    }
 }
 
 

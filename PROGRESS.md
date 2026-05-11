@@ -69,12 +69,11 @@ Repo: `/home/hamza/Downloads/Work/Work/learning/devops_hamza/`
 - `terraform.workspace` + `locals.env` + ternary for env-specific sizing
 - Both workspaces deployed and destroyed cleanly
 
-### Day 7 (in progress)
-- `for_each` vs `count`
-- Map-based subnet definitions
-- For expressions `[for s in ... : s.id]`
-- State surgery (`state mv`, `state rm`, `import`)
-- Refactoring VPC module from count → for_each
+### Day 7 (2026-05-11) ✅
+- [x] Topic: for_each refactor + GitHub push
+- [x] What I built: Refactored VPC module from count → for_each. Deployed full 3-tier stack (21 resources). Pushed code to public GitHub repo (aws-infra-terraform).
+- [x] What I learned: for_each addresses by key ["1a"] not index [0] — removing a subnet only destroys that one. values(map)[0] to get first element of a map. For expressions replace splat for for_each outputs. Root call site must pass map(object({cidr,az})) not lists.
+- [x] Homework for tomorrow: Answer cold — "why is for_each safer than count?" (keys stable, no destroy/recreate on removal)
 
 ---
 
@@ -83,7 +82,8 @@ Repo: `/home/hamza/Downloads/Work/Work/learning/devops_hamza/`
 1. ✅ "Built modular Terraform 3-tier AWS infra (VPC, EC2, RDS) with SG isolation and bastion-private pattern. Validated end-to-end."
 2. ✅ "Implemented multi-environment via Terraform workspaces with env-specific resource sizing."
 3. ✅ "Used S3 native state locking (use_lockfile, Provider 5.x) — eliminated DynamoDB dependency."
-4. ⏭️ Coming: for_each refactor, AWS Organizations, EKS, GitHub Actions OIDC.
+4. ✅ "Refactored VPC module from count to for_each — stable key-based addressing, no destroy/recreate on subnet removal."
+5. ⏭️ Coming: terraform import, drift detection, AWS Organizations, EKS, GitHub Actions OIDC.
 
 ---
 
